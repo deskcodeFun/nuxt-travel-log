@@ -1,3 +1,38 @@
+<!-- eslint-disable no-console -->
+<!-- ./app/pages/dashboard/add-location.vue -->
+<script setup lang="ts">
+import { InsertLocation } from "~~/server/db/schema";
+
+const router = useRouter();
+const { handleSubmit, errors, meta } = useForm({
+  validationSchema: toTypedSchema(InsertLocation),
+});
+
+const onSubmit = handleSubmit(async (values) => {
+  try {
+    const inserted = await $fetch("/api/locations", {
+      method: "post",
+      body: values,
+    });
+    console.log(inserted);
+  }
+  catch (e) {
+    const error = e as Error;
+    console.log(error);
+  }
+});
+onBeforeRouteLeave(() => {
+  if (meta.value.dirty) {
+    // eslint-disable-next-line no-alert
+    const confirm = window.confirm("Are you sure you want to leave? All unsaved changes will be lost");
+    if (!confirm) {
+      return false;
+    }
+  }
+  return true;
+});
+</script>
+
 <template>
   <div class="container max-w-md mx-auto">
     <div class="text-lg">
@@ -8,75 +43,31 @@
         A location is a place you have traveled or will travel to. It can be a city, country, state or point of interest. You can add specific times you visited this location after adding it.
       </p>
     </div>
-    <form class="flex flex-col gap-2">
+    <form class="flex flex-col gap-2" @submit.prevent="onSubmit">
       <!-- input section -->
-      <fieldset class="fieldset">
-        <legend class="fieldset-legend">
-          Name
-        </legend>
-        <input
-          name="name"
-          type="text"
-          class="input w-full"
-          placeholder="Type here"
-        >
-        <!-- this use for display any balidation messages
-          <p class="label">
-            Optional
-          </p>
-        -->
-      </fieldset>
-      <fieldset class="fieldset">
-        <legend class="fieldset-legend">
-          Description
-        </legend>
-        <textarea
-          name="description"
-          type="text"
-          class="textarea w-full "
-          placeholder="Type here"
-        />
-        <!-- this use for display any balidation messages
-          <p class="label">
-            Optional
-          </p>
-        -->
-      </fieldset>
-      <fieldset class="fieldset">
-        <legend class="fieldset-legend">
-          Latitude
-        </legend>
-        <input
-          name="lat"
-          type="number"
-          class="input w-full"
-          placeholder="Type here"
-        >
-        <!-- this use for display any balidation messages
-          <p class="label">
-            Optional
-          </p>
-        -->
-      </fieldset>
-      <fieldset class="fieldset">
-        <legend class="fieldset-legend">
-          Longtitude
-        </legend>
-        <input
-          name="long"
-          type="number"
-          class="input w-full"
-          placeholder="Type here"
-        >
-        <!-- this use for display any balidation messages
-          <p class="label">
-            Optional
-          </p>
-        -->
-      </fieldset>
+      <FormField name="name" label="Name" :error="errors.name" />
+      <FormField
+        name="description"
+        label="Description"
+        type="textarea"
+        :error="errors.description"
+      />
+      <FormField
+        name="lat"
+        label="Latitude"
+        type="number"
+        :error="errors.lat"
+      />
+      <FormField
+        name="long"
+        label="Longtitude"
+        type="number"
+        :error="errors.long"
+      />
+
       <!-- Submit section -->
       <div class="flex justify-end gap-4">
-        <button type="button" class="btn btn-outline">
+        <button type="button" class="btn btn-outline" @click="router.back()">
           <Icon name="tabler:arrow-left" size="24" />
           Cancel
         </button>
