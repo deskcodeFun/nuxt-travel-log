@@ -1,13 +1,27 @@
 // ./server/api/locations.posts.ts
-import { InsertLocation } from "../db/schema";
+import db from "../db";
+import { InsertLocation, location } from "../db/schema";
 
 export default defineEventHandler(async (event) => {
+// we check user is log in or not
+  if (!event.context.user) {
+    throw createError({
+      statusCode: 401,
+      statusText: "Unauthorized",
+    });
+  };
+
   const result = await readValidatedBody(event, InsertLocation.safeParse);
   if (!result.success) {
-    return sendError(event, createError({
-      status: 422, // fail validate data
-      statusText: "Invalid body.",
-    }));
+    throw createError({
+      status: 422,
+      statusText: "Unauthorize",
+    });
   }
-  return result.data;
+  const [created] = await db.insert(location).values({
+    ...result.data,
+    slug: result.data.name.replaceAll(" ", "-").toLowerCase(),
+    userId: event.context.user.id,
+  }).returning();
+  return created;
 });

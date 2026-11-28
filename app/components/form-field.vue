@@ -5,6 +5,7 @@ const props = defineProps<{
   label: string;
   error?: string;
   type?: "text" | "textarea" | "number";
+  disabled?: boolean;
 }>();
 </script>
 
@@ -18,6 +19,7 @@ const props = defineProps<{
       :as="type === 'textarea' ? 'textarea' : 'input'"
       :name="props.name"
       :type="type === 'textarea' ? undefined : type || 'text' "
+      :disabled="disabled"
       class="w-full"
       placeholder="Type here"
       :class="{

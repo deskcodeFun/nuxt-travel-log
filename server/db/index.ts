@@ -1,7 +1,7 @@
 // ./server/db/index.ts
 import { drizzle } from "drizzle-orm/libsql";
 
-import env from "./../utils/env";
+import env from "../utils/env";
 import * as schema from "./schema";
 
 // you can specify any property from the libsql connection options here
