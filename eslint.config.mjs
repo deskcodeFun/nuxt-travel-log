@@ -21,9 +21,11 @@ export default withNuxt(antfu({
     "vue/max-attributes-per-line": [
       "error",
       {
+        // wrap when more 3 attribute
         singleline: {
-          max: 2,
+          max: 3,
         },
+        // 1 attribute per line for multiple line
         multiline: {
           max: 1,
         },

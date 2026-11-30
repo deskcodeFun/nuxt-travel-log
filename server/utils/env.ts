@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import tryParseEnv from "./try-parse-env";
+import tryParseEnv from "../utils/try-parse-env";
 
 export const EnvSchema = z.object({
   NODE_ENV: z.string(),
@@ -8,8 +8,8 @@ export const EnvSchema = z.object({
   TURSO_AUTH_TOKEN: z.string(),
   BETTER_AUTH_SECRET: z.string(),
   BETTER_AUTH_URL: z.string(),
-  AUTH_GITHUB_CLIENT_ID: z.string(),
-  AUTH_GITHUB_CLIENT_SECRET: z.string(),
+  GITHUB_CLIENT_ID: z.string(),
+  GITHUB_CLIENT_SECRET: z.string(),
 
 });
 

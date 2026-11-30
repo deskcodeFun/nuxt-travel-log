@@ -46,7 +46,7 @@ function toggleSidebar() {
           :show-label="isSidebarOpen"
           label="Add Location"
           icon="tabler:circle-plus-filled"
-          href="/add-location"
+          href="/dashboard/add-location"
         />
         <div class="divider" />
         <SidebarButton
@@ -59,6 +59,8 @@ function toggleSidebar() {
     </div>
 
     <!-- content element -->
-    <div class="flex-1" />
+    <div class="flex-1">
+      <NuxtPage />
+    </div>
   </div>
 </template>

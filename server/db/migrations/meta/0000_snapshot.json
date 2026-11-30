@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "1dd57819-0f3a-40bd-ade5-944fa07e4c56",
+  "id": "3a2602d5-58ff-484d-b03c-de5a0d2569b7",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "account": {
@@ -326,8 +326,8 @@
       "uniqueConstraints": {},
       "checkConstraints": {}
     },
-    "locaiton": {
-      "name": "locaiton",
+    "location": {
+      "name": "location",
       "columns": {
         "id": {
           "name": "id",
@@ -394,8 +394,8 @@
         }
       },
       "indexes": {
-        "locaiton_slug_unique": {
-          "name": "locaiton_slug_unique",
+        "location_slug_unique": {
+          "name": "location_slug_unique",
           "columns": [
             "slug"
           ],
@@ -403,9 +403,9 @@
         }
       },
       "foreignKeys": {
-        "locaiton_user_id_user_id_fk": {
-          "name": "locaiton_user_id_user_id_fk",
-          "tableFrom": "locaiton",
+        "location_user_id_user_id_fk": {
+          "name": "location_user_id_user_id_fk",
+          "tableFrom": "location",
           "tableTo": "user",
           "columnsFrom": [
             "user_id"
@@ -517,10 +517,10 @@
           "onDelete": "no action",
           "onUpdate": "no action"
         },
-        "locationLog_location_id_locaiton_id_fk": {
-          "name": "locationLog_location_id_locaiton_id_fk",
+        "locationLog_location_id_location_id_fk": {
+          "name": "locationLog_location_id_location_id_fk",
           "tableFrom": "locationLog",
-          "tableTo": "locaiton",
+          "tableTo": "location",
           "columnsFrom": [
             "location_id"
           ],
