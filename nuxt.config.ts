@@ -8,6 +8,7 @@ export default defineNuxtConfig({
     "@nuxtjs/color-mode",
     "@pinia/nuxt",
     "@vee-validate/nuxt",
+    "nuxt-csurf",
   ],
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },

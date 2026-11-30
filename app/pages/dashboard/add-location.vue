@@ -9,6 +9,7 @@ const router = useRouter();
 const loading = ref(false);
 const submitError = ref("");
 const submitted = ref(false);
+const { $csrfFetch } = useNuxtApp();
 
 const { handleSubmit, errors, meta, setErrors } = useForm({
   validationSchema: toTypedSchema(InsertLocation),
@@ -18,7 +19,7 @@ const onSubmit = handleSubmit(async (values) => {
   try {
     submitError.value = "";
     loading.value = true;
-    await $fetch("/api/locations", {
+    await $csrfFetch("/api/locations", {
       method: "post",
       body: values,
     });
