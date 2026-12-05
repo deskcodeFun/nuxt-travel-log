@@ -29,11 +29,13 @@ const onSubmit = handleSubmit(async (values) => {
   catch (e) {
     const error = e as FetchError;
     if (error.data?.data) {
-      setErrors(error.data?.data);
+      setErrors(error.data.data);
     }
-    submitError.value = error.statusText || "An unexpected error occurred";
+    submitError.value = error.data?.statusMessage || error.statusMessage || "An unexpected error occurred";
   }
-  loading.value = false;
+  finally {
+    loading.value = false;
+  }
 });
 
 onBeforeRouteLeave(() => {
@@ -61,7 +63,7 @@ onBeforeRouteLeave(() => {
     <!-- Show error message from DaisyUI -->
     <div v-if="submitError" role="alert" class="alert alert-error">
       <Icon name="akar-icons:triangle-alert" size="24" />
-      <span>{{ submitError }}</span>
+      <span>{{ `ERROR: ${submitError}` }}</span>
     </div>
     <form class="flex flex-col gap-2" :disabled="loading" @submit.prevent="onSubmit">
       <!-- input section -->
