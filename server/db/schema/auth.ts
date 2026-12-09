@@ -23,7 +23,7 @@ export const session = sqliteTable(
     updatedAt: integer().notNull(),
     ipAddress: text(),
     userAgent: text(),
-    userId: text().notNull().references(() => user.id, { onDelete: "cascade" }),
+    userId: int().notNull().references(() => user.id, { onDelete: "cascade" }),
   },
 );
 
@@ -33,7 +33,7 @@ export const account = sqliteTable(
     id: int().primaryKey({ autoIncrement: true }),
     accountId: text().notNull(),
     providerId: text().notNull(),
-    userId: text().notNull().references(() => user.id, { onDelete: "cascade" }),
+    userId: int().notNull().references(() => user.id, { onDelete: "cascade" }),
     accessToken: text(),
     refreshToken: text(),
     idToken: text(),
