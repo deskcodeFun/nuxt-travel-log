@@ -1,7 +1,7 @@
 // ./server/api/locations.post.ts
 
 // import type { DrizzleError } from "drizzle-orm/errors";
-import { eq } from "drizzle-orm/sql/expressions";
+import { and, eq } from "drizzle-orm/sql/expressions";
 import { customAlphabet } from "nanoid";
 import slugify from "slug";
 
@@ -37,17 +37,29 @@ export default defineEventHandler(async (event) => {
 
   // finding exist slug in location table
   let slug = slugify(result.data.name);
-  let existing = !!await db.query.location.findFirst({
-    where: eq(location.slug, slug),
+  let existingLocation = await db.query.location.findFirst({
+    where:
+      and(
+        eq(location.name, result.data.name),
+        eq(location.userId, event.context.user.id),
+      ),
   });
+
+  // if existing location with same name and userId found then throw error
+  if (existingLocation) {
+    return sendError(event, createError({
+      statusCode: 409,
+      statusMessage: "A Location with this name already exists",
+    }));
+  }
   // if slug already exist then add nanoid with 5 character to make it unique
-  while (existing) {
+  while (existingLocation) {
     const id = nanoid();
     const idSlug = `${slug}-${id}`;
-    existing = !!await db.query.location.findFirst({
+    existingLocation = await db.query.location.findFirst({
       where: eq(location.slug, idSlug),
     });
-    if (!existing) {
+    if (!existingLocation) {
       slug = idSlug;
     }
   }
@@ -77,7 +89,7 @@ export default defineEventHandler(async (event) => {
     if (fullMessage.includes("UNIQUE constraint failed: location.slug")) {
       throw createError({
         statusCode: 409,
-        statusMessage: "Location with this name already exists",
+        statusMessage: "A Location with this name already exists",
       });
     }
     throw error;
