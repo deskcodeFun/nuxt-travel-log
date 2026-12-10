@@ -1,11 +1,10 @@
 // ./server/api/locations.post.ts
-
-// import type { DrizzleError } from "drizzle-orm/errors";
-import { and, eq } from "drizzle-orm/sql/expressions";
+import { eq } from "drizzle-orm/sql/expressions";
 import { customAlphabet } from "nanoid";
 import slugify from "slug";
 
 import db from "../db";
+import { findLocationByName } from "../db/queries/location";
 import { InsertLocation, location } from "../db/schema";
 
 const nanoid = customAlphabet("abcdefghijklmnopqrstuvwxyz0123456789", 5);
@@ -37,13 +36,7 @@ export default defineEventHandler(async (event) => {
 
   // finding exist slug in location table
   let slug = slugify(result.data.name);
-  let existingLocation = await db.query.location.findFirst({
-    where:
-      and(
-        eq(location.name, result.data.name),
-        eq(location.userId, event.context.user.id),
-      ),
-  });
+  let existingLocation = await findLocationByName(result.data, event.context.user.id);
 
   // if existing location with same name and userId found then throw error
   if (existingLocation) {
@@ -72,16 +65,6 @@ export default defineEventHandler(async (event) => {
     }).returning();
     return created;
   }
-  // catch (e) {
-  //   const error = e as DrizzleError;
-  //   if (error.message === "SQLITE_CONSTRAINT: SQLite error: UNIQUE constraint failed: location.slug") {
-  //     throw sendError(event, createError({
-  //       statusCode: 409,
-  //       statusMessage: "Slug must be unique (the location name is used to generate the slug).",
-  //     }));
-  //   }
-  //   throw error;
-  // }
   catch (e) {
     const error = e as Error & { code?: string; cause?: Error };
     const fullMessage = `${error.message ?? ""} ${error.cause?.message ?? ""}`;
