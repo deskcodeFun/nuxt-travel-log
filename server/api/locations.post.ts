@@ -1,10 +1,10 @@
 // ./server/api/locations.post.ts
-import { eq } from "drizzle-orm/sql/expressions";
+// import { eq } from "drizzle-orm/sql/expressions";
 import { customAlphabet } from "nanoid";
 import slugify from "slug";
 
 import db from "../db";
-import { findLocationByName } from "../db/queries/location";
+import { findLocationByName, findLocationBySlug } from "../db/queries/location";
 import { InsertLocation, location } from "../db/schema";
 
 const nanoid = customAlphabet("abcdefghijklmnopqrstuvwxyz0123456789", 5);
@@ -34,9 +34,8 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // finding exist slug in location table
-  let slug = slugify(result.data.name);
-  let existingLocation = await findLocationByName(result.data, event.context.user.id);
+  // finding exist location with same name and userId in database
+  const existingLocation = await findLocationByName(result.data, event.context.user.id);
 
   // if existing location with same name and userId found then throw error
   if (existingLocation) {
@@ -45,17 +44,19 @@ export default defineEventHandler(async (event) => {
       statusMessage: "A Location with this name already exists",
     }));
   }
+
   // if slug already exist then add nanoid with 5 character to make it unique
-  while (existingLocation) {
+  let slug = slugify(result.data.name);
+  let existingSlug = !!(await findLocationBySlug(slug));
+  while (existingSlug) {
     const id = nanoid();
     const idSlug = `${slug}-${id}`;
-    existingLocation = await db.query.location.findFirst({
-      where: eq(location.slug, idSlug),
-    });
-    if (!existingLocation) {
+    existingSlug = !!(await findLocationBySlug(idSlug));
+    if (!existingSlug) {
       slug = idSlug;
     }
   }
+
   try {
     const [created] = await db.insert(location).values({
       ...result.data,

@@ -15,3 +15,9 @@ export async function findLocationByName(existing: InsertLocation, userId: numbe
     ),
   });
 }
+
+export async function findLocationBySlug(slug: string) {
+  return !!await db.query.location.findFirst({
+    where: eq(location.slug, slug),
+  });
+}
