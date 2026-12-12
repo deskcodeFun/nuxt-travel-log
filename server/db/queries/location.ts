@@ -35,3 +35,12 @@ export async function findUniqueSlug(slug: string) {
     }
   }
 }
+
+export async function insertLocation(insertable: InsertLocation, slug: string, userId: number) {
+  const [created] = await db.insert(location).values({
+    ...insertable,
+    slug,
+    userId,
+  }).returning();
+  return created;
+}

@@ -2,9 +2,8 @@
 
 import slugify from "slug";
 
-import db from "../db";
-import { findLocationByName, findUniqueSlug } from "../db/queries/location";
-import { InsertLocation, location } from "../db/schema";
+import { findLocationByName, findUniqueSlug, insertLocation } from "../db/queries/location";
+import { InsertLocation } from "../db/schema";
 
 export default defineEventHandler(async (event) => {
 // we check user is log in or not
@@ -52,13 +51,7 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    const [created] = await db.insert(location).values({
-      ...result.data,
-      // slug: result.data.name.replaceAll(" ", "-").toLowerCase(),
-      slug,
-      userId: event.context.user.id,
-    }).returning();
-    return created;
+    return insertLocation(result.data, slug, event.context.user.id);
   }
   catch (e) {
     const error = e as Error & { code?: string; cause?: Error };
