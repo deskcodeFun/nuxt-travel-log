@@ -44,6 +44,12 @@ export default defineEventHandler(async (event) => {
 
   // if slug already exist then add nanoid with 5 character to make it unique
   const slug = await findUniqueSlug(slugify(result.data.name));
+  if (!slug) {
+    throw createError({
+      statusCode: 500,
+      statusMessage: "Unable to generate a unique location slug",
+    });
+  }
 
   try {
     const [created] = await db.insert(location).values({
