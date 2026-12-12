@@ -1,13 +1,10 @@
 // ./server/api/locations.post.ts
-// import { eq } from "drizzle-orm/sql/expressions";
-import { customAlphabet } from "nanoid";
+
 import slugify from "slug";
 
 import db from "../db";
-import { findLocationByName, findLocationBySlug } from "../db/queries/location";
+import { findLocationByName, findUniqueSlug } from "../db/queries/location";
 import { InsertLocation, location } from "../db/schema";
-
-const nanoid = customAlphabet("abcdefghijklmnopqrstuvwxyz0123456789", 5);
 
 export default defineEventHandler(async (event) => {
 // we check user is log in or not
@@ -46,16 +43,7 @@ export default defineEventHandler(async (event) => {
   }
 
   // if slug already exist then add nanoid with 5 character to make it unique
-  let slug = slugify(result.data.name);
-  let existingSlug = !!(await findLocationBySlug(slug));
-  while (existingSlug) {
-    const id = nanoid();
-    const idSlug = `${slug}-${id}`;
-    existingSlug = !!(await findLocationBySlug(idSlug));
-    if (!existingSlug) {
-      slug = idSlug;
-    }
-  }
+  const slug = await findUniqueSlug(slugify(result.data.name));
 
   try {
     const [created] = await db.insert(location).values({

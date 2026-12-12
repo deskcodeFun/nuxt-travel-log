@@ -1,11 +1,14 @@
 // ./server/db/queries/location.ts
 
 import { and, eq } from "drizzle-orm";
+import { customAlphabet } from "nanoid";
 
 import type { InsertLocation } from "../schema";
 
 import db from "../index";
 import { location } from "../schema";
+
+const nanoid = customAlphabet("abcdefghijklmnopqrstuvwxyz0123456789", 5);
 
 export async function findLocationByName(existing: InsertLocation, userId: number) {
   return db.query.location.findFirst({
@@ -17,7 +20,18 @@ export async function findLocationByName(existing: InsertLocation, userId: numbe
 }
 
 export async function findLocationBySlug(slug: string) {
-  return !!await db.query.location.findFirst({
+  return await db.query.location.findFirst({
     where: eq(location.slug, slug),
   });
+}
+export async function findUniqueSlug(slug: string) {
+  let existingSlug = !!(await findLocationBySlug(slug));
+  while (existingSlug) {
+    const id = nanoid();
+    const idSlug = `${slug}-${id}`;
+    existingSlug = !!(await findLocationBySlug(idSlug));
+    if (!existingSlug) {
+      return idSlug;
+    }
+  }
 }
