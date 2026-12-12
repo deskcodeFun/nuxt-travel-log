@@ -34,6 +34,7 @@ export async function findUniqueSlug(slug: string) {
       return idSlug;
     }
   }
+  return slug;
 }
 
 export async function insertLocation(insertable: InsertLocation, slug: string, userId: number) {
