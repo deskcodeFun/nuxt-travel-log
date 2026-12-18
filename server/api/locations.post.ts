@@ -4,18 +4,10 @@ import slugify from "slug";
 
 import { findLocationByName, findUniqueSlug, insertLocation } from "../db/queries/location";
 import { InsertLocation } from "../db/schema";
+import definedAuthentiatedEventHandler from "../utils/define-authenticated-event-handler";
 
-export default defineEventHandler(async (event) => {
-// we check user is log in or not
-  if (!event.context.user) {
-    throw createError({
-      statusCode: 401,
-      statusMessage: "Unauthorized",
-    });
-  };
-
+export default definedAuthentiatedEventHandler(async (event) => {
   const result = await readValidatedBody(event, InsertLocation.safeParse);
-
   if (!result.success) {
     const statusMessage = result.error.issues.map(issue => `${issue.path.join(".")}: ${issue.message}`).join(", ");
     const data = result.error.issues.reduce((errors, issue) => {
