@@ -3,6 +3,19 @@
 const { data, status } = await useFetch("/api/locations", {
   lazy: true,
 });
+
+// import the sidebar store
+const sidebarStore = useSidebarStore();
+
+watchEffect(() => {
+  if (data.value) {
+    sidebarStore.sidebarItems = data.value.map(location => ({
+      label: location.name,
+      icon: "tabler:map",
+      href: `/dashboard/location/${location.id}`,
+    }));
+  }
+});
 </script>
 
 <template>
