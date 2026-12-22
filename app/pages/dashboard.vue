@@ -62,7 +62,7 @@ function toggleSidebar() {
         <div v-if="sidebarStore.loading" class="px-4">
           <div class="skeleton h-8 w-full" />
         </div>
-        <div v-if="sidebarStore.loading || sidebarStore.sidebarItems.length" class="flex flex-col">
+        <div v-if="!sidebarStore.sidebarItems.length" class="flex flex-col">
           <SidebarButton
             v-for="item in sidebarStore.sidebarItems"
             :key="item.id"
