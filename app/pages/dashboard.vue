@@ -53,14 +53,20 @@ function toggleSidebar() {
         />
         <!-- show each location in sidebar -->
         <div class="divider" />
-        <SidebarButton
-          v-for="item in sidebarStore.sidebarItems"
-          :key="item.id"
-          :show-label="isSidebarOpen"
-          :label="item.label"
-          :icon="item.icon"
-          :href="item.href"
-        />
+        <!-- wrapper for element skeletion -->
+        <div v-if="sidebarStore.loading" class="px-4">
+          <div class="skeleton h-8 w-full" />
+        </div>
+        <div v-else class="flex flex-col">
+          <SidebarButton
+            v-for="item in sidebarStore.sidebarItems"
+            :key="item.id"
+            :show-label="isSidebarOpen"
+            :label="item.label"
+            :icon="item.icon"
+            :href="item.href"
+          />
+        </div>
         <div class="divider" />
         <SidebarButton
           :show-label="isSidebarOpen"
