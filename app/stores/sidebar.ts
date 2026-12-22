@@ -1,10 +1,10 @@
 // ./app/stores/sidebar.ts
 // this store is keep track of the sidebar items
 export type SidebarItem = {
-  // id: string;
+  id: string;
   label: string;
   icon: string;
-  href?: string;
+  href: string;
 };
 
 export const useSidebarStore = defineStore("useSidebarStore", () => {
