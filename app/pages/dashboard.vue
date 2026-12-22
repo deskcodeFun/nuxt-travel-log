@@ -1,18 +1,26 @@
-<!-- ./aap/pages/dashboard/index.vue -->
+<!-- ./aap/pages/dashboard/dashbard.vue -->
 <script setup lang="ts">
 import SidebarButton from "~/components/sidebar-button.vue";
 
 const isSidebarOpen = ref(true);
+const sidebarStore = useSidebarStore();
+const locationsStore = useLocationStore();
+const route = useRoute();
+
 onMounted(() => {
   isSidebarOpen.value = localStorage.getItem("isSidebarOpen") === "true";
+  if (route.path !== "/dashboard") {
+    locationsStore.refresh();
+  }
 });
+
 function toggleSidebar() {
   isSidebarOpen.value = !isSidebarOpen.value;
   localStorage.setItem("isSidebarOpen", isSidebarOpen.value.toString());
 }
 </script>
 
-<!-- ./app/pages/dashboard/index.vue  -->
+<!-- ./app/pages/dashboard/dashbard.vue  -->
 <template>
   <div class="flex-1 flex">
     <!-- sidebar element -->
@@ -48,6 +56,22 @@ function toggleSidebar() {
           icon="tabler:circle-plus-filled"
           href="/dashboard/add-location"
         />
+        <!-- show each location in sidebar -->
+        <div v-if="sidebarStore.loading || sidebarStore.sidebarItems.length" class="divider" />
+        <!-- wrapper for element skeletion -->
+        <div v-if="sidebarStore.loading" class="px-4">
+          <div class="skeleton h-8 w-full" />
+        </div>
+        <div v-if="sidebarStore.loading || sidebarStore.sidebarItems.length" class="flex flex-col">
+          <SidebarButton
+            v-for="item in sidebarStore.sidebarItems"
+            :key="item.id"
+            :show-label="isSidebarOpen"
+            :label="item.label"
+            :icon="item.icon"
+            :href="item.href"
+          />
+        </div>
         <div class="divider" />
         <SidebarButton
           :show-label="isSidebarOpen"
