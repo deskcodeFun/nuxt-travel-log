@@ -4,6 +4,6 @@ import defineAuthenticatedEventHandler from "../utils/define-authenticated-event
 
 export default defineAuthenticatedEventHandler(async (event) => {
   // test add lag 2 seconds
-  await new Promise(resolve => setTimeout(resolve, 2000));
+  // await new Promise(resolve => setTimeout(resolve, 2000));
   return findLocations(event.context.user.id);
 });

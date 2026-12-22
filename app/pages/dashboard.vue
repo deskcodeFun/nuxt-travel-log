@@ -4,9 +4,14 @@ import SidebarButton from "~/components/sidebar-button.vue";
 
 const isSidebarOpen = ref(true);
 const sidebarStore = useSidebarStore();
+const locationsStore = useLocationStore();
+const route = useRoute();
 
 onMounted(() => {
   isSidebarOpen.value = localStorage.getItem("isSidebarOpen") === "true";
+  if (route.path !== "/dashboard") {
+    locationsStore.refresh();
+  }
 });
 
 function toggleSidebar() {
@@ -52,12 +57,12 @@ function toggleSidebar() {
           href="/dashboard/add-location"
         />
         <!-- show each location in sidebar -->
-        <div class="divider" />
+        <div v-if="sidebarStore.loading || sidebarStore.sidebarItems.length" class="divider" />
         <!-- wrapper for element skeletion -->
         <div v-if="sidebarStore.loading" class="px-4">
           <div class="skeleton h-8 w-full" />
         </div>
-        <div v-else class="flex flex-col">
+        <div v-if="sidebarStore.loading || sidebarStore.sidebarItems.length" class="flex flex-col">
           <SidebarButton
             v-for="item in sidebarStore.sidebarItems"
             :key="item.id"

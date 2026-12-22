@@ -1,24 +1,10 @@
 <!-- ./app/pages/dashboard/index.vue -->
 <script setup lang="ts">
-const { data, status } = await useFetch("/api/locations", {
-  lazy: true,
-});
+const locationsStore = useLocationStore();
+const { locations, status } = storeToRefs(locationsStore);
 
-// import the sidebar store
-const sidebarStore = useSidebarStore();
-
-watchEffect(() => {
-  if (data.value) {
-    sidebarStore.loading = false;
-    sidebarStore.sidebarItems = data.value.map(location => ({
-      id: `location-${location.id}`,
-      label: location.name,
-      icon: "tabler:map-pin-filled",
-      href: `/dashboard/location/${location.id}`,
-    }));
-  }
-
-  sidebarStore.loading = status.value === "pending";
+onMounted(() => {
+  locationsStore.refresh();
 });
 </script>
 
@@ -31,10 +17,10 @@ watchEffect(() => {
       <span class="loading loading-spinner loading-xl" />
     </div>
     <!-- container for location cards -->
-    <div v-else-if="data && data.length > 0" class="flex flex-wrap mt-4 gap-2">
+    <div v-else-if="locations && locations.length > 0" class="flex flex-wrap mt-4 gap-2">
       <!-- location card -->
       <div
-        v-for="location in data"
+        v-for="location in locations"
         :key="location.id"
         class="card card-compact bg-base-300 h-40 w-72"
       >
