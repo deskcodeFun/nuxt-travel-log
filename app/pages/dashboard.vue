@@ -85,11 +85,9 @@ function toggleSidebar() {
     </div>
 
     <!-- content element -->
-    <div class="flex-1">
+    <div class="flex-1 flex flex-col">
       <NuxtPage />
-      <ClientOnly>
-        <AppMap />
-      </ClientOnly>
+      <AppMap class="flex-1" />
     </div>
   </div>
 </template>
