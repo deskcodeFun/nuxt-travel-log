@@ -2,18 +2,21 @@
  add suffix .client for client side render only
  -->
 <script lang="ts" setup>
-// style form openfreemap.org/quick_start, choose Libery
-// const style = "https://tiles.openfreemap.org/styles/liberty";
-const style = "/styles/dark.json";
-const center: [number, number] = [-1.559482, 47.21322];
-const zoom = 8;
+import { CENTER_BANGKOK } from "../../server/utils/constants";
+
+const colorMode = useColorMode();
+const style = computed(() => colorMode.value === "dark"
+  ? "/styles/dark.json"
+  : "https://tiles.openfreemap.org/styles/liberty");
+// const center: [number, number] = [100.5018, 13.7563];
+const zoom = 4;
 </script>
 
 <template>
   <ClientOnly>
     <MglMap
       :map-style="style"
-      :center="center"
+      :center="CENTER_BANGKOK"
       :zoom="zoom"
     >
       <MglNavigationControl />
