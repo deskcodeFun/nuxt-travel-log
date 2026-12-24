@@ -22,6 +22,14 @@ export default defineNuxtConfig({
     plugins: [
       tailwindcss(),
     ],
+    optimizeDeps: {
+      include: [
+        "@vee-validate/zod",
+        "better-auth/vue",
+        "drizzle-orm/sqlite-core",
+        "drizzle-zod",
+      ],
+    },
   },
   colorMode: {
     dataValue: "theme",
