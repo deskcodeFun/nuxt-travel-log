@@ -2,6 +2,9 @@
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
+  build: {
+    transpile: ["maplibre-gl", " vue-maplibre-gl"],
+  },
   modules: [
     "@nuxt/eslint",
     "@nuxt/icon/module",
@@ -9,6 +12,7 @@ export default defineNuxtConfig({
     "@pinia/nuxt",
     "@vee-validate/nuxt",
     "nuxt-csurf",
+    "nuxt-maplibre",
   ],
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
@@ -28,6 +32,8 @@ export default defineNuxtConfig({
         "better-auth/vue",
         "drizzle-orm/sqlite-core",
         "drizzle-zod",
+        "nuxt-maplibre",
+        "maplibre-gl",
       ],
     },
   },
