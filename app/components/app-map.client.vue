@@ -17,6 +17,7 @@ const zoom = 4;
 </script>
 
 <template>
+  <!-- Show map and marker -->
   <ClientOnly>
     <MglMap
       :map-style="style"
