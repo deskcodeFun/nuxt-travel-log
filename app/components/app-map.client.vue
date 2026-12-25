@@ -2,9 +2,13 @@
  add suffix .client for client side render only
  -->
 <script lang="ts" setup>
+import { MglMarker } from "@indoorequal/vue-maplibre-gl";
+
 import { CENTER_BANGKOK } from "../../server/utils/constants";
 
 const colorMode = useColorMode();
+const mapStore = useMapStore();
+
 const style = computed(() => colorMode.value === "dark"
   ? "/styles/dark.json"
   : "https://tiles.openfreemap.org/styles/liberty");
@@ -20,6 +24,12 @@ const zoom = 4;
       :zoom="zoom"
     >
       <MglNavigationControl />
+      // iterate marker point
+      <MglMarker
+        v-for="point in mapStore.mapPoints"
+        :key="point.id"
+        :coordinates="[point.long, point.lat]"
+      />
     </MglMap>
   </ClientOnly>
 </template>
