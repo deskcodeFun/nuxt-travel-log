@@ -32,11 +32,13 @@ const zoom = 4;
         :coordinates="[point.long, point.lat]"
       >
         <template #marker>
-          <Icon
-            name="tabler:map-pin-filled"
-            size="24"
-            class="text-secondary"
-          />
+          <div class="tooltip  tooltip-top" :data-tip="point.label">
+            <Icon
+              name="tabler:map-pin-filled"
+              size="24"
+              class="text-secondary"
+            />
+          </div>
         </template>
       </MglMarker>
     </MglMap>
