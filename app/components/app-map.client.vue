@@ -25,12 +25,20 @@ const zoom = 4;
       :zoom="zoom"
     >
       <MglNavigationControl />
-      // iterate marker point
+      <!-- iterate marker points -->
       <MglMarker
         v-for="point in mapStore.mapPoints"
         :key="point.id"
         :coordinates="[point.long, point.lat]"
-      />
+      >
+        <template #marker>
+          <Icon
+            name="tabler:map-pin-filled"
+            size="24"
+            class="text-secondary"
+          />
+        </template>
+      </MglMarker>
     </MglMap>
   </ClientOnly>
 </template>

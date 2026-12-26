@@ -23,7 +23,7 @@ export default withNuxt(antfu({
       {
         // wrap when more 3 attribute
         singleline: {
-          max: 3,
+          max: 2,
         },
         // 1 attribute per line for multiple line
         multiline: {
