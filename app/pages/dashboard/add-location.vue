@@ -61,11 +61,19 @@ onBeforeRouteLeave(() => {
       </p>
     </div>
     <!-- Show error message from DaisyUI -->
-    <div v-if="submitError" role="alert" class="alert alert-error">
+    <div
+      v-if="submitError"
+      role="alert"
+      class="alert alert-error"
+    >
       <Icon name="akar-icons:triangle-alert" size="24" />
       <span>{{ `ERROR: ${submitError}` }}</span>
     </div>
-    <form class="flex flex-col gap-2" :disabled="loading" @submit.prevent="onSubmit">
+    <form
+      class="flex flex-col gap-2"
+      :disabled="loading"
+      @submit.prevent="onSubmit"
+    >
       <!-- input section -->
       <FormField
         name="name"
@@ -106,10 +114,18 @@ onBeforeRouteLeave(() => {
           <Icon name="tabler:arrow-left" size="24" />
           Cancel
         </button>
-        <button type="submit" class="btn btn-primary" :disabled="loading">
+        <button
+          type="submit"
+          class="btn btn-primary"
+          :disabled="loading"
+        >
           Add
           <span v-if="loading" class="loading loading-spinner loading-md" />
-          <Icon v-else name="tabler:circle-plus-filled" size="24" />
+          <Icon
+            v-else
+            name="tabler:circle-plus-filled"
+            size="24"
+          />
         </button>
       </div>
     </form>

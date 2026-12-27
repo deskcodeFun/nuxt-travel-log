@@ -1,2 +1,4 @@
 // ./server/utils/constants.ts
-export const CENTER_BANGKOK: [number, number] = [100.5018, 13.7563];
+import type { LngLatLike } from "maplibre-gl";
+
+export const CENTER_BANGKOK = [100.5018, 13.7563] as LngLatLike;
