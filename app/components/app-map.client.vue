@@ -14,6 +14,11 @@ const style = computed(() => colorMode.value === "dark"
   : "https://tiles.openfreemap.org/styles/liberty");
 // const center: [number, number] = [100.5018, 13.7563];
 const zoom = 4;
+
+// call init() function in mapStore, that run on client side only
+onMounted(() => {
+  mapStore.init();
+});
 </script>
 
 <template>
